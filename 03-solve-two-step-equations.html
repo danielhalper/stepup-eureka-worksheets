@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solve Two-Step Equations | Step Up Tutoring</title>
+  <link rel="stylesheet" href="worksheet-system.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       PAGE 1: SEE IT FIRST — TAPE DIAGRAM INTUITION & WORKED EXAMPLE
+       ========================================================= -->
+  <article class="sheet-page" aria-label="Page 1 of 4">
+    <div class="page-body">
+      <header class="lesson-header">
+        <div class="top-bar">
+          <span class="brand-eyebrow">Step Up Tutoring · Let's Figure It Out Together</span>
+          <span class="eureka-badge">Eureka Math · Grade 7, Module 3 (L7–9) · 7.EE.B.4a</span>
+        </div>
+        <div class="title-row">
+          <h1 class="lesson-title">Solve <span class="accent">Two-Step Equations</span></h1>
+          <div class="student-meta">
+            <span>Name:<span class="meta-line"></span></span>
+            <span>Date:<span class="meta-line short"></span></span>
+          </div>
+        </div>
+        <div class="goal-pill">
+          <svg class="goal-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9.5" stroke="#1f7a56" stroke-width="2"/>
+            <circle cx="12" cy="12" r="5" stroke="#e46335" stroke-width="2"/>
+            <circle cx="12" cy="12" r="2" fill="#163638"/>
+          </svg>
+          <span>I can use tape diagrams and balanced if-then moves to solve two-step equations and check my answer.</span>
+        </div>
+      </header>
+
+      <!-- VISUAL INTUITION: WHY UNDO +6 BEFORE ×4? -->
+      <section class="card soft-card">
+        <div class="card-head">
+          <span class="badge-circle gold" aria-hidden="true">★</span>
+          <div>
+            <h2 class="card-title">See It First: Why Undo Addition Before Multiplication?</h2>
+            <p class="card-subtitle">Picture the equation <span class="highlight-pill">4x + 6 = 26</span> as a tape diagram — four equal <strong>x</strong> boxes plus one extra <strong>6</strong> block.</p>
+          </div>
+        </div>
+
+        <svg class="diagram" role="img" viewBox="0 0 680 156" aria-label="Three-stage tape diagram solving 4x + 6 = 26: remove the 6 block leaving 4x = 20, then split 20 into 4 equal boxes so each x = 5">
+          <title>Tape diagram showing why we subtract 6 first, then divide by 4</title>
+          <defs>
+            <marker id="eq-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1f7a56"/>
+            </marker>
+          </defs>
+
+          <!-- Stage 1: Full Tape 4x + 6 = 26 -->
+          <text x="115" y="18" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#163638">Start: 4x + 6 = 26</text>
+          <!-- Bracket for 26 -->
+          <path d="M 14 48 L 14 38 L 216 38 L 216 48" fill="none" stroke="#163638" stroke-width="1.8"/>
+          <rect x="97" y="26" width="36" height="20" rx="5" fill="#ffffff"/>
+          <text x="115" y="41" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#163638">26</text>
+          <!-- 4 x boxes + 6 box -->
+          <g font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">
+            <rect x="14" y="54" width="38" height="44" rx="5" fill="#eaf6f0" stroke="#1f7a56" stroke-width="2"/>
+            <text x="33" y="81" text-anchor="middle" fill="#165e41">x</text>
+            <rect x="54" y="54" width="38" height="44" rx="5" fill="#eaf6f0" stroke="#1f7a56" stroke-width="2"/>
+            <text x="73" y="81" text-anchor="middle" fill="#165e41">x</text>
+            <rect x="94" y="54" width="38" height="44" rx="5" fill="#eaf6f0" stroke="#1f7a56" stroke-width="2"/>
+            <text x="113" y="81" text-anchor="middle" fill="#165e41">x</text>
+            <rect x="134" y="54" width="38" height="44" rx="5" fill="#eaf6f0" stroke="#1f7a56" stroke-width="2"/>
+            <text x="153" y="81" text-anchor="middle" fill="#165e41">x</text>
+            <rect x="174" y="54" width="42" height="44" rx="5" fill="#fff3ed" stroke="#e46335" stroke-width="2"/>
+            <text x="195" y="81" text-anchor="middle" fill="#c44b20">6</text>
+          </g>
+          <text x="115" y="120" text-anchor="middle" font-family="Nunito, sans-serif" font-size="11.5" font-weight="800" fill="#c44b20">First, chop off the extra 6!</text>
+          <text x="115" y="137" text-anchor="middle" font-family="Nunito, sans-serif" font-size="11" font-weight="700" fill="#466365">(26 − 6 = 20 left)</text>
+
+          <!-- Arrow 1 -->
+          <line x1="226" y1="76" x2="262" y2="76" stroke="#1f7a56" stroke-width="2.5" marker-end="url(#eq-arr)"/>
+          <text x="244" y="67" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#c44b20">− 6</text>
+
+          <!-- Stage 2: 4x = 20 -->
+          <text x="352" y="18" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#163638">Step 1: 4x = 20</text>
+          <path d="M 272 48 L 272 38 L 432 38 L 432 48" fill="none" stroke="#163638" stroke-width="1.8"/>
+          <rect x="334" y="26" width="36" height="20" rx="5" fill="#ffffff"/>
+          <text x="352" y="41" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#163638">20</text>
+          <g font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">
+            <rect x="272" y="54" width="38" height="44" rx="5" fill="#eaf6f0" stroke="#1f7a56" stroke-width="2"/>
+            <text x="291" y="81" text-anchor="middle" fill="#165e41">x</text>
+            <rect x="312" y="54" width="38" height="44" rx="5" fill="#eaf6f0" stroke="#1f7a56" stroke-width="2"/>
+            <text x="331" y="81" text-anchor="middle" fill="#165e41">x</text>
+            <rect x="352" y="54" width="38" height="44" rx="5" fill="#eaf6f0" stroke="#1f7a56" stroke-width="2"/>
+            <text x="371" y="81" text-anchor="middle" fill="#165e41">x</text>
+            <rect x="392" y="54" width="38" height="44" rx="5" fill="#eaf6f0" stroke="#1f7a56" stroke-width="2"/>
+            <text x="411" y="81" text-anchor="middle" fill="#165e41">x</text>
+          </g>
+          <text x="352" y="120" text-anchor="middle" font-family="Nunito, sans-serif" font-size="11.5" font-weight="800" fill="#165e41">Now split 20 into 4 boxes!</text>
+          <text x="352" y="137" text-anchor="middle" font-family="Nunito, sans-serif" font-size="11" font-weight="700" fill="#466365">(20 ÷ 4 = 5 each)</text>
+
+          <!-- Arrow 2 -->
+          <line x1="442" y1="76" x2="478" y2="76" stroke="#1f7a56" stroke-width="2.5" marker-end="url(#eq-arr)"/>
+          <text x="460" y="67" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#165e41">÷ 4</text>
+
+          <!-- Stage 3: x = 5 -->
+          <rect x="492" y="24" width="174" height="106" rx="14" fill="#fff8e8" stroke="#d48917" stroke-width="2"/>
+          <text x="579" y="45" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="800" fill="#8a5404">Step 2: Solution!</text>
+          <rect x="539" y="56" width="80" height="42" rx="8" fill="#ffffff" stroke="#1f7a56" stroke-width="2.2"/>
+          <text x="579" y="83" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800" fill="#165e41">x = 5</text>
+          <text x="579" y="118" text-anchor="middle" font-family="Nunito, sans-serif" font-size="11.5" font-weight="800" fill="#8a5404">Each x box holds 5!</text>
+        </svg>
+
+        <div class="big-idea-strip">
+          <strong>The Big Idea:</strong> Peel off the extra piece first (<strong>+</strong> or <strong>−</strong>), THEN split the equal <strong>x</strong> groups (<strong>×</strong> or <strong>÷</strong>). Keep both sides balanced with <strong>if-then moves</strong>!
+        </div>
+      </section>
+
+      <!-- WORKED EXAMPLE: ALGEBRA SIDE BY SIDE WITH CHECK -->
+      <section class="card sage-card">
+        <div class="card-head">
+          <span class="badge-circle sage" aria-hidden="true">✓</span>
+          <div>
+            <h2 class="card-title sage">Worked Example — Writing the Balanced If-Then Moves</h2>
+            <p class="card-subtitle">Each line shows the exact same move you just saw on the tape diagram.</p>
+          </div>
+        </div>
+
+        <div class="grid-2-uneven">
+          <!-- Algebraic Steps with true column alignment -->
+          <div class="mini-tile">
+            <div class="eq-steps">
+              <span class="eq-lhs">4x + 6</span>
+              <span class="eq-eq">=</span>
+              <span class="eq-rhs">26</span>
+              <span class="eq-note">Start equation</span>
+
+              <span class="eq-lhs eq-op math-coral">− 6</span>
+              <span class="eq-eq"></span>
+              <span class="eq-rhs eq-op math-coral">− 6</span>
+              <span class="eq-note math-coral"><strong>Move 1:</strong> Subtract 6 from both sides</span>
+
+              <span class="eq-rule"></span><span class="eq-rule-spacer"></span>
+
+              <span class="eq-lhs">4x</span>
+              <span class="eq-eq">=</span>
+              <span class="eq-rhs">20</span>
+              <span class="eq-note">Undo + 6 complete!</span>
+
+              <span class="eq-lhs eq-op math-accent">÷ 4</span>
+              <span class="eq-eq"></span>
+              <span class="eq-rhs eq-op math-accent">÷ 4</span>
+              <span class="eq-note math-accent"><strong>Move 2:</strong> Divide both sides by 4</span>
+
+              <span class="eq-rule"></span><span class="eq-rule-spacer"></span>
+
+              <span class="eq-lhs math-accent">x</span>
+              <span class="eq-eq math-accent">=</span>
+              <span class="eq-rhs math-accent">5</span>
+              <span class="eq-note math-accent"><strong>Solved!</strong></span>
+            </div>
+          </div>
+
+          <!-- Always Check by Substitution -->
+          <div class="stack-sm">
+            <div class="mini-tile sage-tile">
+              <span class="tile-kicker">Always Check by Substitution!</span>
+              <div style="font-size:0.88rem;font-weight:700;line-height:1.5;">
+                Plug <strong>5</strong> back in for <strong>x</strong>:<br>
+                <span class="math-expr sm">4(5) + 6 = 20 + 6 = 26 ✓</span><br>
+                <em style="color:var(--sage-dark);">Makes a true number sentence!</em>
+              </div>
+            </div>
+
+            <div class="rule-strip">
+              <span class="rule-label">Say It Aloud</span>
+              <span>Name each move as you go: <em>"Subtract 6 from both sides... divide both sides by 4."</em></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="sheet-footer">
+      <div class="tutor-tip">
+        <span class="tutor-pill">Talk It Out</span>
+        <span>Ask: "Looking at the tape diagram, why is it easier to take off the 6 before dividing by 4?"</span>
+      </div>
+      <span class="page-num">Page 1 of 4</span>
+    </footer>
+  </article>
+
+  <!-- =========================================================
+       PAGE 2: PRACTICE 1 (TAPE + MOVES) + NEW SHAPE p(x + q) = r
+       ========================================================= -->
+  <article class="sheet-page" aria-label="Page 2 of 4">
+    <div class="page-body">
+      <header class="running-header">
+        <p class="running-title">Solve <span>Two-Step Equations</span></p>
+        <span class="running-tag">Tape Diagrams &amp; Two Roads</span>
+      </header>
+
+      <!-- PRACTICE 1: 2x + 9 = 25 -->
+      <section class="card">
+        <div class="card-head">
+          <span class="badge-circle">1</span>
+          <div>
+            <h2 class="card-title">Your Turn: Solve <span class="highlight-pill" style="font-size:1.05rem;">2x + 9 = 25</span></h2>
+            <p class="card-subtitle">Label the total on the tape diagram first, apply the two if-then moves, then check!</p>
+          </div>
+        </div>
+
+        <div class="grid-2-uneven">
+          <!-- Student Tape Diagram with dashed total box -->
+          <svg class="diagram" role="img" viewBox="0 0 330 120" aria-label="Tape diagram with blank dashed box for total above two x boxes and one 9 block">
+            <title>Tape diagram for 2x + 9 = 25</title>
+            <text x="165" y="16" text-anchor="middle" font-family="Nunito, sans-serif" font-size="11.5" font-weight="800" fill="#466365">Write the total inside the dashed box:</text>
+            <!-- Dashed total box -->
+            <rect x="135" y="23" width="60" height="28" rx="7" fill="#fffcfa" stroke="#e46335" stroke-width="2" stroke-dasharray="5 3"/>
+            <!-- Bracket -->
+            <path d="M 24 62 L 24 53 L 128 53 M 202 53 L 306 53 L 306 62" fill="none" stroke="#163638" stroke-width="2"/>
+            <!-- Tape boxes: x, x, 9 -->
+            <rect x="24" y="68" width="94" height="44" rx="7" fill="#eaf6f0" stroke="#1f7a56" stroke-width="2"/>
+            <text x="71" y="96" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800" fill="#165e41">x</text>
+
+            <rect x="122" y="68" width="94" height="44" rx="7" fill="#eaf6f0" stroke="#1f7a56" stroke-width="2"/>
+            <text x="169" y="96" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800" fill="#165e41">x</text>
+
+            <rect x="220" y="68" width="86" height="44" rx="7" fill="#fff3ed" stroke="#e46335" stroke-width="2"/>
+            <text x="263" y="96" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800" fill="#c44b20">9</text>
+          </svg>
+
+          <!-- Guided Scaffolding Steps -->
+          <div class="stack-sm">
+            <div class="part-item">
+              <span class="part-letter sage">a.</span>
+              <div class="part-body">
+                <span>Undo <strong>+ 9</strong> (subtract 9 from both sides):</span>
+                <span class="math-expr sm">2x = <span class="ans-box sm" aria-label="2x equals"></span></span>
+              </div>
+            </div>
+
+            <div class="part-item">
+              <span class="part-letter sage">b.</span>
+              <div class="part-body">
+                <span>Undo <strong>× 2</strong> (divide both sides by 2):</span>
+                <span class="math-expr sm">x = <span class="ans-box sm" aria-label="x equals"></span></span>
+              </div>
+            </div>
+
+            <div class="part-item">
+              <span class="part-letter sage">c.</span>
+              <div class="part-body">
+                <span>Check by substituting back:</span>
+                <span class="math-expr sm">2( <span class="ans-box sm" aria-label="x substituted"></span> ) + 9 = <span class="ans-box sm" aria-label="Check total"></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISUAL GUIDE: PARENTHESES FORM p(x + q) = r — TWO ROADS! -->
+      <section class="card sage-card">
+        <div class="card-head">
+          <span class="badge-circle sage" aria-hidden="true">✓</span>
+          <div>
+            <h2 class="card-title sage">New Shape: Parentheses <span class="math-expr sm" style="margin-inline-start:4px;">5(x + 2) = 35</span> — Two Roads!</h2>
+            <p class="card-subtitle"><strong>5(x + 2) = 35</strong> means <strong>5 identical groups</strong>, each holding <strong>(x + 2)</strong>, totaling <strong>35</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Tape Diagram of 5 equal groups of (x + 2) -->
+        <svg class="diagram" role="img" viewBox="0 0 680 96" aria-label="Tape diagram showing 5 equal groups of x plus 2 with total bracket 35">
+          <title>Tape diagram for 5(x + 2) = 35 showing 5 identical groups</title>
+          <path d="M 16 32 L 16 22 L 664 22 L 664 32" fill="none" stroke="#163638" stroke-width="1.8"/>
+          <rect x="316" y="10" width="48" height="22" rx="6" fill="#ffffff"/>
+          <text x="340" y="26" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" fill="#163638">35</text>
+
+          <!-- 5 identical groups of [ x | 2 ] -->
+          <g font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800">
+            <!-- Group 1 (highlighted!) -->
+            <rect x="16" y="38" width="124" height="44" rx="8" fill="#fff8e8" stroke="#d48917" stroke-width="2.4"/>
+            <line x1="86" y1="38" x2="86" y2="82" stroke="#d48917" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <text x="51" y="65" text-anchor="middle" fill="#165e41">x</text>
+            <text x="113" y="65" text-anchor="middle" fill="#c44b20">2</text>
+
+            <!-- Group 2 -->
+            <rect x="147" y="38" width="124" height="44" rx="8" fill="#eaf6f0" stroke="#1f7a56" stroke-width="1.8"/>
+            <line x1="217" y1="38" x2="217" y2="82" stroke="#1f7a56" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <text x="182" y="65" text-anchor="middle" fill="#165e41">x</text>
+            <text x="244" y="65" text-anchor="middle" fill="#c44b20">2</text>
+
+            <!-- Group 3 -->
+            <rect x="278" y="38" width="124" height="44" rx="8" fill="#eaf6f0" stroke="#1f7a56" stroke-width="1.8"/>
+            <line x1="348" y1="38" x2="348" y2="82" stroke="#1f7a56" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <text x="313" y="65" text-anchor="middle" fill="#165e41">x</text>
+            <text x="375" y="65" text-anchor="middle" fill="#c44b20">2</text>
+
+            <!-- Group 4 -->
+            <rect x="409" y="38" width="124" height="44" rx="8" fill="#eaf6f0" stroke="#1f7a56" stroke-width="1.8"/>
+            <line x1="479" y1="38" x2="479" y2="82" stroke="#1f7a56" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <text x="444" y="65" text-anchor="middle" fill="#165e41">x</text>
+            <text x="506" y="65" text-anchor="middle" fill="#c44b20">2</text>
+
+            <!-- Group 5 -->
+            <rect x="540" y="38" width="124" height="44" rx="8" fill="#eaf6f0" stroke="#1f7a56" stroke-width="1.8"/>
+            <line x1="610" y1="38" x2="610" y2="82" stroke="#1f7a56" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <text x="575" y="65" text-anchor="middle" fill="#165e41">x</text>
+            <text x="637" y="65" text-anchor="middle" fill="#c44b20">2</text>
+          </g>
+        </svg>
+
+        <!-- Road A vs Road B side by side -->
+        <div class="grid-2">
+          <div class="mini-tile gold-tile">
+            <span class="tile-kicker gold">Road A · Divide First (Fastest!)</span>
+            <div style="font-size:0.84rem;font-weight:700;line-height:1.48;">
+              Split 35 into the <strong>5 equal groups</strong>:<br>
+              1 group: <strong>x + 2 = 7</strong> <em>(35 ÷ 5 = 7)</em><br>
+              Subtract 2: <span class="mint-pill">x = 5</span>
+            </div>
+          </div>
+
+          <div class="mini-tile sage-tile">
+            <span class="tile-kicker">Road B · Distribute First (Expand)</span>
+            <div style="font-size:0.84rem;font-weight:700;line-height:1.48;">
+              Count 5 copies of x and 5 copies of 2:<br>
+              <strong>5x + 10 = 35</strong> → subtract 10 → <strong>5x = 25</strong><br>
+              Divide by 5: <span class="mint-pill">x = 5</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="sheet-footer">
+      <div class="tutor-tip">
+        <span class="tutor-pill">Talk It Out</span>
+        <span>Ask: "For 5(x + 2) = 35, which road looks faster — dividing by 5 first or expanding? Why do BOTH give x = 5?"</span>
+      </div>
+      <span class="page-num">Page 2 of 4</span>
+    </footer>
+  </article>
+
+  <!-- =========================================================
+       PAGE 3: PRACTICE 2 (PARENTHESES) + PRACTICE 3 (FRACTIONS & NEGATIVES)
+       ========================================================= -->
+  <article class="sheet-page" aria-label="Page 3 of 4">
+    <div class="page-body">
+      <header class="running-header">
+        <p class="running-title">Solve <span>Two-Step Equations</span></p>
+        <span class="running-tag">Practice: Parentheses, Fractions &amp; Negatives</span>
+      </header>
+
+      <!-- PRACTICE 2: PARENTHESES — PICK A ROAD -->
+      <section class="card">
+        <div class="card-head">
+          <span class="badge-circle">2</span>
+          <div>
+            <h2 class="card-title">Your Turn: Pick a Road for <span class="highlight-pill" style="font-size:1.05rem;">3(x + 4) = 27</span></h2>
+            <p class="card-subtitle">Check if 27 divides cleanly by 3 — then pick whichever road feels cleaner to you!</p>
+          </div>
+        </div>
+
+        <div class="grid-2-uneven">
+          <div class="stack-md">
+            <div class="stack-sm" style="gap:5px;">
+              <span style="font-size:0.84rem;font-weight:700;color:var(--ink-muted);">Circle your road:</span>
+              <div class="row-inline">
+                <span class="choice-pill">Road A · Divide by 3</span>
+                <span class="choice-pill">Road B · Distribute</span>
+              </div>
+            </div>
+
+            <div class="part-item">
+              <span class="part-letter sage">a.</span>
+              <div class="part-body">
+                <span>After your first move:</span>
+                <span class="ans-box lg" aria-label="Equation after first move"></span>
+              </div>
+            </div>
+
+            <div class="part-item">
+              <span class="part-letter sage">b.</span>
+              <div class="part-body">
+                <span>Solution:</span>
+                <span class="math-expr">x = <span class="ans-box" aria-label="Solution for x"></span></span>
+              </div>
+            </div>
+
+            <div class="part-item">
+              <span class="part-letter sage">c.</span>
+              <div class="part-body">
+                <span>Check:</span>
+                <span class="math-expr sm">3( <span class="ans-box sm" aria-label="x in check"></span> + 4 ) = <span class="ans-box sm" aria-label="Check result"></span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="work-space" style="min-block-size:158px;">
+            <span class="work-label">Work Space · Show your balanced if-then moves</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRACTICE 3: FRACTIONS & NEGATIVES -->
+      <section class="card">
+        <div class="card-head">
+          <span class="badge-circle">3</span>
+          <div>
+            <h2 class="card-title">Level Up: Fractions &amp; Negatives — <span class="highlight-pill" style="font-size:1.05rem;">½x + 7 = 3</span></h2>
+            <p class="card-subtitle">Same two balanced moves — watch out when subtracting takes you below zero!</p>
+          </div>
+        </div>
+
+        <!-- Mini Visual Intuition for Multiplying by 2 to Undo 1/2 -->
+        <div class="mini-tile gold-tile">
+          <div class="grid-2-uneven" style="align-items:center;">
+            <div style="font-size:0.84rem;font-weight:700;line-height:1.4;">
+              <span class="tile-kicker gold">How to Undo a Fraction</span><br>
+              If <strong>half of x</strong> (<span class="math-accent">½x</span>) equals a number, then a <strong>whole x</strong> is <strong>2 times</strong> as big! Multiply both sides by <strong>2</strong> (the <em>multiplicative inverse</em>).
+            </div>
+            <svg class="diagram" role="img" viewBox="0 0 250 56" aria-label="Visual showing two halves of x combine to make one full x">
+              <title>Multiplying 1/2 x by 2 makes 1 whole x</title>
+              <rect x="6" y="10" width="46" height="36" rx="6" fill="#ffffff" stroke="#d48917" stroke-width="2"/>
+              <text x="29" y="33" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#8a5404">½ x</text>
+              <text x="74" y="33" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#c44b20">× 2 →</text>
+              <rect x="102" y="10" width="46" height="36" rx="6" fill="#eaf6f0" stroke="#1f7a56" stroke-width="2"/>
+              <text x="125" y="33" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#165e41">½ x</text>
+              <rect x="150" y="10" width="46" height="36" rx="6" fill="#eaf6f0" stroke="#1f7a56" stroke-width="2"/>
+              <text x="173" y="33" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#165e41">½ x</text>
+              <text x="224" y="33" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" fill="#165e41">= 1x!</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="stack-sm">
+          <div class="part-row">
+            <span class="part-letter">a.</span>
+            <span>Undo <strong>+ 7</strong> (subtract 7 from both sides — <em>watch 3 − 7!</em>):</span>
+            <span class="math-expr sm">
+              <span class="frac"><span class="num">1</span><span class="den">2</span></span> x = <span class="ans-box md" aria-label="One half x equals"></span>
+            </span>
+          </div>
+
+          <div class="part-row">
+            <span class="part-letter">b.</span>
+            <span>Undo <strong>× ½</strong> (multiply both sides by <strong>2</strong>):</span>
+            <span class="math-expr sm">x = <span class="ans-box md" aria-label="Value of x"></span></span>
+          </div>
+
+          <div class="part-row">
+            <span class="part-letter">c.</span>
+            <span>Check — substitute back in:</span>
+            <span class="math-expr sm">
+              <span class="frac"><span class="num">1</span><span class="den">2</span></span> ( <span class="ans-box sm" aria-label="Substitute x"></span> ) + 7 = <span class="ans-box sm" aria-label="Check answer"></span>
+            </span>
+            <span style="font-size:0.84rem;color:var(--sage-dark);font-weight:700;"><em>Does it equal 3?</em></span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="sheet-footer">
+      <div class="tutor-tip">
+        <span class="tutor-pill">Talk It Out</span>
+        <span>In Problem 3a, let the student wrestle with 3 − 7 going negative! Then ask: "Does ½(−8) + 7 make a true sentence?"</span>
+      </div>
+      <span class="page-num">Page 3 of 4</span>
+    </footer>
+  </article>
+
+  <!-- =========================================================
+       PAGE 4: REAL-WORLD STORY + SPOT THE MISTAKE + CONFIDENCE
+       ========================================================= -->
+  <article class="sheet-page" aria-label="Page 4 of 4">
+    <div class="page-body">
+      <header class="running-header">
+        <p class="running-title">Solve <span>Two-Step Equations</span></p>
+        <span class="running-tag">Real World &amp; Review</span>
+      </header>
+
+      <!-- CARD 4: REAL-WORLD WORD PROBLEM (4x + 9 = 33) -->
+      <section class="card">
+        <div class="card-head">
+          <span class="badge-circle">4</span>
+          <div>
+            <h2 class="card-title">Real-World Story: Concert Night!</h2>
+            <p class="card-subtitle">Jordan buys <span class="highlight-pill">4 equal concert tickets</span> plus a <span class="highlight-pill">$9 parking pass</span>. The total bill is <span class="highlight-pill">$33</span>.</p>
+          </div>
+        </div>
+
+        <div class="grid-2-uneven">
+          <div class="stack-md">
+            <div class="part-row">
+              <span class="part-letter sage">a.</span>
+              <span>Let <strong>x</strong> = price of 1 ticket. Write the equation:</span>
+            </div>
+            <div class="math-expr sm" style="padding-inline-start:26px;">
+              <span class="ans-box sm" aria-label="Number of tickets"></span> x + <span class="ans-box sm" aria-label="Parking cost"></span> = <span class="ans-box sm" aria-label="Total cost"></span>
+            </div>
+
+            <div class="part-row">
+              <span class="part-letter sage">b.</span>
+              <span>Solve in the work space! 1 ticket costs:</span>
+              <span class="math-expr sm">$ <span class="ans-box sm" aria-label="Cost per ticket"></span></span>
+            </div>
+
+            <div class="part-row">
+              <span class="part-letter sage">c.</span>
+              <span>Check:</span>
+              <span class="math-expr sm">4( <span class="ans-box sm" aria-label="Ticket cost check"></span> ) + 9 = <span class="ans-box sm" aria-label="Total check"></span></span>
+            </div>
+          </div>
+
+          <div class="work-space tall">
+            <span class="work-label">Work Space · Sketch a tape diagram or write your moves!</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARD 5: SPOT THE MISTAKE (-4(x + 5) = 28) -->
+      <section class="card coral-card">
+        <div class="card-head">
+          <span class="badge-circle coral">5</span>
+          <div>
+            <h2 class="card-title coral">Spot the Mistake!</h2>
+            <p class="card-subtitle">Use substitution to catch a sneaky sign error with negative numbers.</p>
+          </div>
+        </div>
+
+        <div class="rule-strip">
+          <span class="rule-label">Devon Solved:</span>
+          <span>For <strong>−4(x + 5) = 28</strong>, Devon divided by −4 and wrote <strong>x + 5 = 7</strong>, then subtracted 5 to get <strong>x = 2</strong>.</span>
+        </div>
+
+        <div class="stack-sm">
+          <div class="part-row">
+            <span class="part-letter">a.</span>
+            <span>Test Devon's answer (x = 2):</span>
+            <span class="math-expr sm">−4(2 + 5) = −4(7) = <span class="ans-box sm" aria-label="Value of negative 4 times 7"></span></span>
+            <span>Equals 28?</span>
+            <span class="choice-pill">Yes</span>
+            <span class="choice-pill">No</span>
+          </div>
+
+          <div class="part-row">
+            <span class="part-letter">b.</span>
+            <span>What sign mistake did Devon make when dividing <strong>28 ÷ (−4)</strong>?</span>
+          </div>
+          <div class="write-lines">
+            <div class="write-line"></div>
+            <div class="write-line"></div>
+          </div>
+
+          <div class="part-row" style="margin-block-start:4px;">
+            <span class="part-letter">c.</span>
+            <span>Fix Devon's work!</span>
+            <span class="math-expr sm">x + 5 = <span class="ans-box sm" aria-label="Correct right side"></span></span>
+            <span>→</span>
+            <span class="math-expr sm">x = <span class="ans-box sm" aria-label="Correct x"></span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- POCKET 3-STEP CHECKLIST -->
+      <section class="grid-2" aria-label="Quick reference summary">
+        <div class="mini-tile sage-tile">
+          <span class="tile-kicker">Keep In Mind · Two-Step Order</span>
+          <span style="font-size:0.83rem;font-weight:700;">1. Peel off the extra <strong>+ / −</strong> piece first. &nbsp;2. Split or undo <strong>× / ÷</strong> (or divide out parentheses first!).</span>
+        </div>
+        <div class="mini-tile gold-tile">
+          <span class="tile-kicker gold">Keep In Mind · Always Check!</span>
+          <span style="font-size:0.83rem;font-weight:700;">Plug your answer back in for <strong>x</strong>. If both sides match, you have a <strong>true number sentence</strong>!</span>
+        </div>
+      </section>
+
+      <!-- CONFIDENCE CHECK -->
+      <section class="confidence-bar" aria-label="Confidence check">
+        <span class="confidence-title">How do you feel about two-step equations?</span>
+        <div class="confidence-options">
+          <span class="check-option"><span class="check-box"></span> I've got this!</span>
+          <span class="check-option"><span class="check-box"></span> Almost there</span>
+          <span class="check-option"><span class="check-box"></span> Let's review one more</span>
+        </div>
+      </section>
+    </div>
+
+    <footer class="sheet-footer">
+      <div class="tutor-tip">
+        <span class="tutor-pill">Talk It Out</span>
+        <span>Ask: "What does getting a TRUE number sentence at the end guarantee about your answer?"</span>
+      </div>
+      <span class="page-num">Page 4 of 4</span>
+    </footer>
+  </article>
+
+</body>
+</html>

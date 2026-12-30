@@ -1,0 +1,997 @@
+/* Step Up Tutoring — Eureka-Aligned Intuitive Worksheet System
+ * Designed for crisp on-screen tutoring (whiteboard/tablet) AND print-ready US Letter PDFs.
+ * Generous whitespace, WCAG AAA contrast, semantic tables, logical CSS properties.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+  /* Brand & Semantic Palette */
+  --ink: #163638;
+  --ink-muted: #466365;
+  --sage: #1f7a56;
+  --sage-dark: #165e41;
+  --sage-bg: #eaf6f0;
+  --sage-border: #b8dfcd;
+  --coral: #e46335;
+  --coral-dark: #c44b20;
+  --coral-bg: #fff3ed;
+  --coral-border: #f3b59c;
+  --gold: #d48917;
+  --gold-bg: #fff8e8;
+  --gold-border: #f0cf88;
+  --surface: #ffffff;
+  --page-bg: #f5fbf8;
+  --grid-line: rgba(31, 122, 86, 0.085);
+  --card-border: #204447;
+  --soft-border: #cfe1dc;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Nunito', 'Avenir Next', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Nunito', 'Plus Jakarta Sans', 'Avenir Next', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout Rhythm */
+  --radius-lg: 16px;
+  --radius-md: 11px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px 48px;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: #e4ece9;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+/* =========================================================
+ * US LETTER SHEET PAGE CONTAINER (8.5in × 11in)
+ * ========================================================= */
+.sheet-page {
+  inline-size: 8.5in;
+  block-size: 11in;
+  padding-block: 0.42in 0.36in;
+  padding-inline: 0.48in;
+  background-color: var(--page-bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(22, 54, 56, 0.14);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: clip;
+}
+
+.page-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1 1 auto;
+}
+
+/* =========================================================
+ * HEADER (PAGE 1 FULL + RUNNING HEADER FOR PAGES 2–4)
+ * ========================================================= */
+.lesson-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+}
+
+.eureka-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 4px;
+  padding-inline: 11px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1.5px solid var(--sage-border);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--sage-dark);
+  white-space: nowrap;
+}
+
+.title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lesson-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.62rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.lesson-title .accent {
+  color: var(--coral);
+}
+
+.student-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.meta-line {
+  display: inline-block;
+  inline-size: 105px;
+  border-block-end: 1.5px solid var(--ink-muted);
+  margin-inline-start: 4px;
+}
+
+.meta-line.short {
+  inline-size: 62px;
+}
+
+.goal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding-block: 6px;
+  padding-inline: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1.5px solid var(--sage);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--sage-dark);
+}
+
+.goal-icon {
+  inline-size: 18px;
+  block-size: 18px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.running-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-end: 6px;
+  border-block-end: 1.5px solid var(--soft-border);
+}
+
+.running-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.running-title span {
+  color: var(--coral);
+}
+
+.running-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sage-dark);
+  background: var(--sage-bg);
+  border: 1px solid var(--sage-border);
+  padding-block: 2px;
+  padding-inline: 10px;
+  border-radius: var(--radius-pill);
+}
+
+/* =========================================================
+ * CARDS & STEP BADGES
+ * ========================================================= */
+.card {
+  background: var(--surface);
+  border: 1.75px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding-block: 16px;
+  padding-inline: 20px;
+  position: relative;
+  box-shadow: 0 3px 0 rgba(22, 54, 56, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.card.sage-card {
+  border-color: var(--sage);
+}
+
+.card.soft-card {
+  border-color: var(--sage-border);
+  background: var(--surface);
+}
+
+.card.coral-card {
+  border-color: var(--coral);
+  background: #fffdfb;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge-circle {
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.badge-circle.sage {
+  background: var(--sage);
+}
+
+.badge-circle.coral {
+  background: var(--coral);
+}
+
+.badge-circle.gold {
+  background: var(--gold);
+}
+
+.card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.card-title.sage {
+  color: var(--sage-dark);
+}
+
+.card-title.coral {
+  color: var(--coral-dark);
+}
+
+.card-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+/* Gentle guide strip inside cards */
+.guide-strip {
+  padding-block: 7px;
+  padding-inline: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--sage-bg);
+  border-inline-start: 4px solid var(--sage);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--sage-dark);
+}
+
+.rule-strip {
+  padding-block: 8px;
+  padding-inline: 13px;
+  border-radius: var(--radius-md);
+  background: var(--coral-bg);
+  border: 1.5px solid var(--coral-border);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.rule-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--coral-dark);
+  white-space: nowrap;
+}
+
+.big-idea-strip {
+  padding-block: 9px;
+  padding-inline: 14px;
+  border-radius: var(--radius-md);
+  background: var(--sage);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.big-idea-strip strong {
+  color: #ffefc8;
+}
+
+.highlight-pill {
+  display: inline-block;
+  padding-block: 1px;
+  padding-inline: 8px;
+  border-radius: 6px;
+  background: var(--coral-bg);
+  border: 1px solid var(--coral-border);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.mint-pill {
+  display: inline-block;
+  padding-block: 1px;
+  padding-inline: 8px;
+  border-radius: 6px;
+  background: var(--sage-bg);
+  border: 1px solid var(--sage-border);
+  font-weight: 800;
+  color: var(--sage-dark);
+}
+
+.gold-pill {
+  display: inline-block;
+  padding-block: 1px;
+  padding-inline: 8px;
+  border-radius: 6px;
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-border);
+  font-weight: 800;
+  color: #8a5404;
+}
+
+/* =========================================================
+ * LAYOUT GRIDS
+ * ========================================================= */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.grid-2-uneven {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.grid-2-right-wide {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stack-md {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.row-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* =========================================================
+ * STEP ITEMS (WORKED EXAMPLES)
+ * ========================================================= */
+.step-row {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.step-num {
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-block-start: 1px;
+}
+
+.step-num.coral {
+  background: var(--coral);
+}
+
+.step-content {
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+/* =========================================================
+ * MATH TYPOGRAPHY, FRACTIONS & ANSWER SPACES
+ * ========================================================= */
+.math-expr {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+}
+
+.math-expr.lg {
+  font-size: 1.35rem;
+  gap: 8px;
+}
+
+.math-expr.sm {
+  font-size: 1.02rem;
+  gap: 4px;
+}
+
+.math-accent {
+  color: var(--sage-dark);
+}
+
+.math-coral {
+  color: var(--coral-dark);
+}
+
+/* Crisp stacked vertical fraction */
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.08;
+  margin-inline: 2px;
+  font-size: 0.88em;
+}
+
+.frac .num {
+  padding-inline: 4px;
+  padding-block-end: 2px;
+  border-block-end: 2px solid currentColor;
+  min-inline-size: 18px;
+  text-align: center;
+}
+
+.frac .den {
+  padding-inline: 4px;
+  padding-block-start: 2px;
+  min-inline-size: 18px;
+  text-align: center;
+}
+
+/* Dashed handwriting-friendly answer boxes */
+.ans-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 56px;
+  block-size: 34px;
+  border: 2px dashed var(--coral);
+  border-radius: 8px;
+  background: #fffcfa;
+  vertical-align: middle;
+}
+
+.ans-box.sm {
+  min-inline-size: 40px;
+  block-size: 30px;
+}
+
+.ans-box.md {
+  min-inline-size: 74px;
+  block-size: 36px;
+}
+
+.ans-box.lg {
+  min-inline-size: 102px;
+  block-size: 38px;
+}
+
+.ans-box.frac-num {
+  min-inline-size: 34px;
+  block-size: 28px;
+  margin-block-end: 2px;
+}
+
+.ans-line {
+  display: inline-block;
+  min-inline-size: 64px;
+  border-block-end: 2px dashed var(--coral);
+  margin-inline: 4px;
+  transform: translateY(-2px);
+}
+
+.ans-line.wide {
+  min-inline-size: 140px;
+}
+
+.write-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 14px 4px;
+}
+
+.write-line {
+  border-block-end: 1.5px dashed #95b5b0;
+  inline-size: 100%;
+}
+
+/* Dotted scratchpad / work space for students */
+.work-space {
+  background-color: #fbfefd;
+  background-image: radial-gradient(rgba(31, 122, 86, 0.22) 1px, transparent 1px);
+  background-size: 14px 14px;
+  border: 1.5px dashed var(--sage-border);
+  border-radius: var(--radius-md);
+  padding-block: 8px;
+  padding-inline: 11px;
+  min-block-size: 78px;
+  position: relative;
+}
+
+.work-space.tall {
+  min-block-size: 106px;
+}
+
+.work-label {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sage);
+  opacity: 0.85;
+  display: block;
+  margin-block-end: 4px;
+}
+
+/* Circle-one choices */
+.choice-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.choice-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 3px;
+  padding-inline: 12px;
+  border-radius: var(--radius-pill);
+  border: 1.75px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Sub-question rows: letter stays pinned on the left, content flows cleanly beside it */
+.part-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.part-item {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  column-gap: 6px;
+  align-items: baseline;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.part-body {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-inline-size: 0;
+}
+
+.part-letter {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--coral-dark);
+  min-inline-size: 20px;
+}
+
+.part-letter.sage {
+  color: var(--sage-dark);
+}
+
+/* =========================================================
+ * SEMANTIC DATA TABLES (RATIO TABLES)
+ * ========================================================= */
+.ratio-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1.75px solid var(--ink);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  font-size: 0.94rem;
+}
+
+.ratio-table caption {
+  text-align: start;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-block-end: 5px;
+}
+
+.ratio-table thead th {
+  background: var(--ink);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding-block: 8px;
+  padding-inline: 10px;
+  text-align: center;
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.ratio-table.sage-head thead th {
+  background: var(--sage);
+}
+
+.ratio-table thead th:last-child {
+  border-inline-end: none;
+}
+
+.ratio-table tbody td {
+  padding-block: 8px;
+  padding-inline: 10px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--surface);
+  border-block-start: 1.25px solid var(--soft-border);
+  border-inline-end: 1.25px solid var(--soft-border);
+}
+
+.ratio-table tbody td:last-child {
+  border-inline-end: none;
+}
+
+.ratio-table tbody td.mult-col {
+  background: var(--gold-bg);
+  color: #8a5404;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.ratio-table tbody td.check-col {
+  background: var(--sage-bg);
+  color: var(--sage-dark);
+  font-size: 0.92rem;
+}
+
+.ratio-table tbody tr.bonus-row td {
+  background: #fdf9f5;
+  border-block-start: 2px dashed var(--coral-border);
+}
+
+/* =========================================================
+ * MINI TILES (FOUR HOMES / SIGN MAP / CHEAT SHEET)
+ * ========================================================= */
+.mini-tile {
+  background: var(--page-bg);
+  border: 1.5px solid var(--soft-border);
+  border-radius: var(--radius-md);
+  padding-block: 10px;
+  padding-inline: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mini-tile.sage-tile {
+  background: var(--sage-bg);
+  border-color: var(--sage-border);
+}
+
+.mini-tile.coral-tile {
+  background: var(--coral-bg);
+  border-color: var(--coral-border);
+}
+
+.mini-tile.gold-tile {
+  background: var(--gold-bg);
+  border-color: var(--gold-border);
+}
+
+.tile-kicker {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+}
+
+.tile-kicker.coral {
+  color: var(--coral-dark);
+}
+
+.tile-kicker.gold {
+  color: #8a5404;
+}
+
+/* =========================================================
+ * CONFIDENCE CHECK & TUTOR FOOTER
+ * ========================================================= */
+.confidence-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 10px;
+  padding-inline: 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1.5px solid var(--sage-border);
+}
+
+.confidence-title {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.confidence-options {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.check-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.check-box {
+  inline-size: 16px;
+  block-size: 16px;
+  border: 2px solid var(--sage);
+  border-radius: 4px;
+  background: var(--surface);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.sheet-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block-start: 8px;
+  border-block-start: 1.25px solid var(--soft-border);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.tutor-tip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.tutor-pill {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  background: var(--ink);
+  color: #ffffff;
+  padding-block: 2px;
+  padding-inline: 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.page-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--sage-dark);
+  white-space: nowrap;
+}
+
+/* Balanced equation alignment grid (LHS | = | RHS | Label) */
+.eq-steps {
+  display: grid;
+  grid-template-columns: 78px 18px 46px 1fr;
+  row-gap: 6px;
+  column-gap: 6px;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.eq-lhs {
+  text-align: right;
+  font-size: 1.08rem;
+}
+
+.eq-eq {
+  text-align: center;
+  font-size: 1.08rem;
+}
+
+.eq-rhs {
+  text-align: left;
+  font-size: 1.08rem;
+}
+
+.eq-op {
+  font-size: 0.92rem;
+}
+
+.eq-note {
+  font-size: 0.8rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding-inline-start: 8px;
+}
+
+.eq-rule {
+  grid-column: 1 / 4;
+  border-block-start: 1.75px solid var(--soft-border);
+  block-size: 0;
+}
+
+.eq-rule-spacer {
+  grid-column: 4 / 5;
+  block-size: 0;
+}
+svg.diagram {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+/* =========================================================
+ * PRINT / PDF RULES (EXACT US LETTER PAGINATION)
+ * ========================================================= */
+@page {
+  size: letter portrait;
+  margin: 0;
+}
+
+@media print {
+  body {
+    padding: 0;
+    gap: 0;
+    background: none;
+    display: block;
+  }
+
+  .sheet-page {
+    border-radius: 0;
+    box-shadow: none;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .sheet-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
